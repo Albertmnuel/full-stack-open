@@ -1,11 +1,16 @@
-const Persons = ({ persons }) => (
-  <div>
-    {persons.map((person) => (
-      <p key={person.id}>
-        {person.name} {person.number}
-      </p>
-    ))}
-  </div>
-)
+const Persons = ({ persons, onDelete }) => {
+  return (
+    <div>
+      {persons.map((person) => (
+        <p key={person.id}>
+          {person.name} {person.number}{' '}
+          <button type="button" onClick={() => onDelete(person)}>
+            delete
+          </button>
+        </p>
+      ))}
+    </div>
+  )
+}
 
 export default Persons
